@@ -13,7 +13,7 @@ html,body{height:100%;margin:0;background:transparent}body{background:transparen
 .btn,.acc{pointer-events:visiblePainted}
 #rs{animation:orb 40s linear infinite}@keyframes orb{to{transform:rotate(360deg)}}
 [data-qual="l"] #rs{animation-play-state:paused}[data-qual="h"] #rs{animation-duration:30s}
-#gi{position:fixed;left:12px;right:84px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--b);color:#fff;border:2px solid var(--a);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4;max-height:40vh;overflow:auto;z-index:5;box-shadow:0 0 14px color-mix(in srgb,var(--a) 50%,transparent)}#gi[hidden]{display:none}#gi h4{margin:0 0 6px;color:var(--l);font-size:16px}#gi p{margin:0;white-space:pre-wrap}#gi button{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:18px}#rs.hold{animation-play-state:paused}.btn{cursor:pointer}.btn circle.bz{fill:none;stroke:var(--l);stroke-width:1.1;stroke-opacity:.85}.btn.on{filter:drop-shadow(0 0 4px var(--a))}.btn circle{fill:var(--d);stroke:var(--a);stroke-width:2.2}.btn.on circle{stroke:#fff;fill:var(--m)}
+#gi{position:fixed;left:12px;right:84px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--b);color:#fff;border:2px solid var(--a);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4;max-height:40vh;overflow:auto;z-index:5;box-shadow:0 0 14px color-mix(in srgb,var(--a) 50%,transparent)}#gi[hidden]{display:none}#gi h4{margin:0 0 6px;color:var(--l);font-size:16px}#gi p{margin:0;white-space:pre-wrap}#gi button{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:18px}.off #wr,.off #gi,.off #st,.off canvas,.off #tt{display:none!important}.off #pw{opacity:.55}#rs.hold{animation-play-state:paused}.btn{cursor:pointer}.btn circle.bz{fill:none;stroke:var(--l);stroke-width:1.1;stroke-opacity:.85}.btn.on{filter:drop-shadow(0 0 4px var(--a))}.btn circle{fill:var(--d);stroke:var(--a);stroke-width:2.2}.btn.on circle{stroke:#fff;fill:var(--m)}
 .acc{cursor:grab;user-select:none}
 .dr{transform-box:fill-box;transform-origin:50% 0;animation:dr 4s ease-in infinite}
 @keyframes dr{0%{transform:scaleY(.35);opacity:1}75%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1.15);opacity:0}}
@@ -190,7 +190,7 @@ addEventListener('pointerup',()=>{dr=null;endRing()});addEventListener('pointerc
 $('z').oninput=e=>{if(cur){cur._s=+e.target.value;draw(cur)}};
 $('f2').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>document.querySelectorAll('.fi').forEach(x=>x.setAttribute('href',r.result));r.readAsDataURL(f)};
 $('f').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>$('ph').setAttribute('href',r.result);r.readAsDataURL(f)};
-$('pw').onclick=reset;$('st').onclick=()=>{$('pn').hidden=!$('pn').hidden};
+$('pw').onclick=()=>{const o=document.documentElement.classList.toggle('off');$('pn').hidden=true;$('pw').setAttribute('aria-pressed',o)};$('st').onclick=()=>{$('pn').hidden=!$('pn').hidden};
 const R=document.documentElement.style,ZAK=$('ph').getAttribute('href'),V=['--a','--l','--m','--d','--b'];
 const TH={r:['#ff4242','#ff8a8a','#a3121c','#14060a','#2a0a10'],b:['#3db8f5','#8fdcff','#1c7fc4','#052447','#07305c'],p:['#b86bff','#d9b3ff','#6a1fb5','#12051f','#240a40']};
 let Q='m',tEnd=0,tDone=0,spd=14;
@@ -231,12 +231,28 @@ function toast(m){tt.textContent=m;tt.style.display='block';clearTimeout(ttT);tt
 function row(box,k,t,d,def,fn){S[k]=def;const l=document.createElement('label');l.className='tg';l.innerHTML='<span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span><input type="checkbox">';const i=l.querySelector('input');i.checked=def;i.onchange=()=>{S[k]=i.checked;fn(i.checked)};box.appendChild(l);if(def)fn(true);return i}
 const FX=$('fx'),HT=document.documentElement,txs=[$('t1').parentNode,$('t2').parentNode];txs.forEach(x=>x.classList.add('hx'));
 /* hujan simbol anime */
-const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none';document.body.appendChild(cv);const cx=cv.getContext('2d'),SY=['✨','👁️','🌙','⚡'];let ps=[];
+const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none';document.body.appendChild(cv);const cx=cv.getContext('2d'),SY=['💀','☠️'];let ps=[];
 function rsz(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rsz);
-function rainLoop(){if(!S.rain){cx.clearRect(0,0,cv.width,cv.height);cv.style.display='none';ps=[];return}
-cx.clearRect(0,0,cv.width,cv.height);if(ps.length<(Q=='l'?10:28)&&Math.random()<.3)ps.push({x:Math.random()*cv.width,y:-30,v:1.2+Math.random()*2.2,s:16+Math.random()*16,c:SY[Math.random()*4|0],p:Math.random()*6});
-ps=ps.filter(o=>{o.y+=o.v;o.x+=Math.sin(o.y/40+o.p)*.6;cx.globalAlpha=.75;cx.font=o.s+'px serif';cx.fillText(o.c,o.x,o.y);return o.y<cv.height+30});requestAnimationFrame(rainLoop)}
-row(FX,'rain','Hujan simbol anime','Kilau, mata, bulan, dan petir turun di layar',true,on=>{if(on){rsz();cv.style.display='block';rainLoop()}});
+let col='#ff4242',col2='#ff8a8a',cn=0;
+const PP=(f,st,w)=>({f:f&&new Path2D(f),s:st&&new Path2D(st),w:w||1.6});
+const ring=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+let sp8='',hsp='',hf='',wb='';
+for(let k=0;k<16;k++){const a=k*Math.PI/8,r=k%2?4:11;sp8+=(k?'L':'M')+(r*Math.sin(a)).toFixed(1)+' '+(-r*Math.cos(a)).toFixed(1)}
+for(let k=0;k<8;k++){const a=k*Math.PI/4,x=Math.sin(a),y=-Math.cos(a);hsp+=`M${(x*2.4).toFixed(1)} ${(y*2.4).toFixed(1)}L${(x*10).toFixed(1)} ${(y*10).toFixed(1)}`;hf+=ring((x*10.6).toFixed(1)*1,(y*10.6).toFixed(1)*1,1.7);wb+=`M0 0L${(x*11).toFixed(1)} ${(y*11).toFixed(1)}`}
+[4,8,11].forEach(r=>{for(let k=0;k<8;k++){const a=k*Math.PI/4,q=(k+1)*Math.PI/4;wb+=`M${(r*Math.sin(a)).toFixed(1)} ${(-r*Math.cos(a)).toFixed(1)}Q${(r*.82*Math.sin((a+q)/2)).toFixed(1)} ${(-r*.82*Math.cos((a+q)/2)).toFixed(1)} ${(r*Math.sin(q)).toFixed(1)} ${(-r*Math.cos(q)).toFixed(1)}`}});
+const SYM=[
+/* tengkorak */PP("M0-11C-6.5-11-10-7-10-2.5C-10 1-8.5 3.2-6.5 4.5V9H6.5V4.5C8.5 3.2 10 1 10-2.5C10-7 6.5-11 0-11Z"+ring(-3.2,-2.3,2.7)+ring(3.2,-2.3,2.7)+"M0 1.6L-1.9 5H1.9ZM-3.4 6.3h.9V9h-.9ZM-.45 6.3h.9V9h-.9ZM2.5 6.3h.9V9h-.9Z"),
+/* tulang silang */PP(ring(-9,-9,2.2)+ring(9,-9,2.2)+ring(-9,9,2.2)+ring(9,9,2.2),"M-9-9L9 9M9-9L-9 9",2.6),
+/* laba-laba */PP(ring(0,2.4,3.6)+ring(0,-3,2.2),"M-2-3L-7-8L-11-5M-3 0L-10-2L-12 2M-3 3L-9 5L-11 10M-2 5L-6 9L-7 12M2-3L7-8L11-5M3 0L10-2L12 2M3 3L9 5L11 10M2 5L6 9L7 12",1.3),
+/* bintang laba-laba */PP(sp8+"Z"+ring(0,0,1.8),ring(0,0,6.6),.8),
+/* stir */PP(hf+ring(0,0,2.6),ring(0,0,7.4)+hsp,1.7),
+/* jangkar */PP(null,ring(0,-8.3,2.2)+"M0-6V10M-4.5-3H4.5M-10 3C-9 9-4 11 0 10C4 11 9 9 10 3M-12 5L-10 2.5L-7.5 5M12 5L10 2.5L7.5 5",1.7),
+/* jaring */PP(null,wb,.9)];
+function sym(o){const y=SYM[o.t];cx.save();cx.translate(o.x,o.y);cx.rotate(Math.sin(o.y/70+o.p)*.35);cx.scale(o.s/24,o.s/24);cx.globalAlpha=.85;cx.fillStyle=cx.strokeStyle=o.k?col:col2;cx.lineCap=cx.lineJoin='round';cx.lineWidth=y.w;if(y.f)cx.fill(y.f,'evenodd');if(y.s)cx.stroke(y.s);cx.restore()}
+function rainLoop(){if(!(cn++%30)){const g=getComputedStyle(HT);col=g.getPropertyValue('--a').trim()||col;col2=g.getPropertyValue('--l').trim()||col2}if(!S.rain){cx.clearRect(0,0,cv.width,cv.height);cv.style.display='none';ps=[];return}
+cx.clearRect(0,0,cv.width,cv.height);if(ps.length<(Q=='l'?10:28)&&Math.random()<.3)ps.push({x:Math.random()*cv.width,y:-30,v:1.2+Math.random()*2.2,s:24+Math.random()*18,t:Math.random()*7|0,k:Math.random()<.5,p:Math.random()*6});
+ps=ps.filter(o=>{o.y+=o.v;o.x+=Math.sin(o.y/40+o.p)*.6;sym(o);return o.y<cv.height+30});requestAnimationFrame(rainLoop)}
+row(FX,'rain','Hujan simbol','Tengkorak, tulang silang, laba-laba, stir, jangkar, dan jaring turun di layar',true,on=>{if(on){rsz();cv.style.display='block';rainLoop()}});
 row(FX,'auto','Putar otomatis','Cincin tali berputar pelan',true,()=>{});
 row(FX,'spin','Putar hiasan bingkai','Gear, rantai, manik, dan garis ukur ikut berputar',true,on=>$('rs').classList.toggle('nr',!on));
 let pq='m';row(FX,'eco','Mode hemat','Matikan efek dan animasi agar baterai awet',false,on=>{if(on){pq=Q;qual('l')}else qual(pq||'m')});
